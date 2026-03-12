@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trends in 2026 | Interactive Guide</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Base Setup */
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-hand {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Hand-drawn Sketch Borders */
+        .sketch-border {
+            border: 2px solid #000;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .sketch-border:hover {
+            box-shadow: 6px 6px 0px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .sketch-border-alt {
+            border: 2px solid #000;
+            border-radius: 15px 225px 15px 255px/255px 15px 225px 15px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .sketch-btn {
+            border: 2px solid #000;
+            border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sketch-btn:hover, .sketch-btn.active {
+            background-color: #fef08a; /* Highlighter yellow */
+            transform: scale(1.05);
+        }
+
+        /* Flashcard Animations */
+        .flashcard {
+            perspective: 1000px;
+            height: 250px;
+            cursor: pointer;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: #fff;
+        }
+        
+        .flashcard-back {
+            transform: rotateY(180deg);
+            background-color: #f0fdf4; /* Light green back */
+        }
+
+        /* Tab Content Hide/Show */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        /* Highlight text effect */
+        .marker-highlight {
+            background: linear-gradient(104deg, rgba(254,240,138,0) 0.9%, rgba(254,240,138,1) 2.4%, rgba(254,240,138,0.5) 5.8%, rgba(254,240,138,0.1) 93%, rgba(254,240,138,0.7) 96%, rgba(254,240,138,0) 98%), linear-gradient(183deg, rgba(254,240,138,0) 0%, rgba(254,240,138,0.3) 7.9%, rgba(254,240,138,0) 15%);
+            padding: 0 0.2em;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="max-w-5xl mx-auto mb-12 text-center pt-8">
+        <div class="inline-block sketch-border px-8 py-4 mb-6 relative">
+            <i class="ph ph-sparkle text-3xl absolute -top-4 -left-4 text-yellow-500"></i>
+            <h1 class="font-hand text-5xl md:text-6xl tracking-wide">AI Trends in <span class="marker-highlight">2026</span></h1>
+            <i class="ph ph-robot text-3xl absolute -bottom-4 -right-4 text-blue-500"></i>
+        </div>
+        <p class="text-xl text-gray-700 max-w-2xl mx-auto leading-relaxed">
+            Artificial Intelligence is changing faster than ever. We're moving away from simple chatbots toward invisible, everyday helpers. Here is your simple guide to understanding what AI looks like in 2026.
+        </p>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-16">
+
+        <!-- INTERACTIVE TABS: The 4 Big Trends -->
+        <section class="sketch-border-alt p-6 md:p-10 bg-white">
+            <h2 class="font-hand text-4xl mb-6 text-center">The 4 Big Shifts This Year</h2>
+            
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button class="sketch-btn active px-5 py-2 text-lg font-semibold flex items-center gap-2" onclick="openTab(event, 'tab1')">
+                    <i class="ph ph-users-three"></i> AI Teammates
+                </button>
+                <button class="sketch-btn px-5 py-2 text-lg font-semibold flex items-center gap-2" onclick="openTab(event, 'tab2')">
+                    <i class="ph ph-device-mobile"></i> On-Device AI
+                </button>
+                <button class="sketch-btn px-5 py-2 text-lg font-semibold flex items-center gap-2" onclick="openTab(event, 'tab3')">
+                    <i class="ph ph-eyes"></i> Multimodal AI
+                </button>
+                <button class="sketch-btn px-5 py-2 text-lg font-semibold flex items-center gap-2" onclick="openTab(event, 'tab4')">
+                    <i class="ph ph-briefcase"></i> AI Bilinguals
+                </button>
+            </div>
+
+            <!-- Tab Content 1 -->
+            <div id="tab1" class="tab-content active text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <h3 class="font-hand text-3xl mb-4 text-blue-600">From "Tools" to "Teammates"</h3>
+                        <p class="text-lg leading-relaxed mb-4">
+                            We used to use AI like a calculator—asking it a question and getting an answer. In 2026, AI is <strong>Agentic</strong>. This means it acts like a digital coworker.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            Instead of writing one prompt, you give it a goal (e.g., "Plan my vacation and book the cheapest flights"). The AI agent breaks the task down, researches, accesses websites, and completes the multi-step process for you.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <img src="https://api.iconify.design/noto:handshake.svg" alt="Handshake" class="w-48 h-48 opacity-90 hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 2 -->
+            <div id="tab2" class="tab-content text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <h3 class="font-hand text-3xl mb-4 text-green-600">Privacy First: AI on Your Phone</h3>
+                        <p class="text-lg leading-relaxed mb-4">
+                            In the past, AI required massive data centers to think. Now, <strong>Edge Intelligence</strong> allows AI to live directly inside your smartphone, smart watch, and home appliances.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            Because it doesn't need to send your data to the cloud, it works without the internet, is much faster, and keeps your personal information completely private.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <img src="https://api.iconify.design/noto:mobile-phone.svg" alt="Mobile Phone" class="w-48 h-48 opacity-90 hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 3 -->
+            <div id="tab3" class="tab-content text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <h3 class="font-hand text-3xl mb-4 text-purple-600">Seeing, Hearing, and Speaking</h3>
+                        <p class="text-lg leading-relaxed mb-4">
+                            Real life isn't just text. <strong>Multimodal AI</strong> is now the standard. These systems can process audio, video, images, and text all at the exact same time.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            You can point your phone camera at a broken bicycle chain, ask out loud "How do I fix this?", and the AI will look at the video and verbally guide you through the repair step-by-step.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <img src="https://api.iconify.design/noto:eyes.svg" alt="Eyes" class="w-48 h-48 opacity-90 hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content 4 -->
+            <div id="tab4" class="tab-content text-center md:text-left">
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="md:w-1/2">
+                        <h3 class="font-hand text-3xl mb-4 text-orange-600">The Rise of the "AI Bilingual"</h3>
+                        <p class="text-lg leading-relaxed mb-4">
+                            You don't need to be a programmer anymore to be good with computers. The most valuable skill in 2026 is being an <strong>AI Bilingualist</strong>.
+                        </p>
+                        <p class="text-lg leading-relaxed">
+                            These are everyday people who speak both human language and understand "AI logic." They know how to collaborate with AI, understand its limitations, and use it to amplify their own creativity instead of letting it replace them.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <img src="https://api.iconify.design/noto:speaking-head.svg" alt="Speaking" class="w-48 h-48 opacity-90 hover:scale-105 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE FLASHCARDS: Jargon Buster -->
+        <section>
+            <h2 class="font-hand text-4xl mb-8 text-center">Tap to Flip: The 2026 Jargon Buster</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner sketch-border">
+                        <div class="flashcard-front">
+                            <i class="ph ph-robot text-5xl mb-4"></i>
+                            <h3 class="text-2xl font-bold">Agentic AI</h3>
+                            <p class="text-sm text-gray-500 mt-2">(Tap to flip)</p>
+                        </div>
+                        <div class="flashcard-back sketch-border">
+                            <h3 class="text-xl font-bold mb-2">Agentic AI</h3>
+                            <p class="text-md">AI that doesn't just answer questions, but takes independent action to complete multi-step goals on your behalf.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner sketch-border">
+                        <div class="flashcard-front">
+                            <i class="ph ph-images text-5xl mb-4"></i>
+                            <h3 class="text-2xl font-bold">Multimodal</h3>
+                            <p class="text-sm text-gray-500 mt-2">(Tap to flip)</p>
+                        </div>
+                        <div class="flashcard-back sketch-border">
+                            <h3 class="text-xl font-bold mb-2">Multimodal</h3>
+                            <p class="text-md">AI models that can seamlessly understand and generate text, images, video, and audio all at the same time.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner sketch-border">
+                        <div class="flashcard-front">
+                            <i class="ph ph-cpu text-5xl mb-4"></i>
+                            <h3 class="text-2xl font-bold">Edge AI</h3>
+                            <p class="text-sm text-gray-500 mt-2">(Tap to flip)</p>
+                        </div>
+                        <div class="flashcard-back sketch-border">
+                            <h3 class="text-xl font-bold mb-2">Edge AI</h3>
+                            <p class="text-md">AI processing that happens locally on your device (like a smartphone) rather than sending your private data to cloud servers.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STEP-BY-STEP DIAGRAM: How an AI Agent Works -->
+        <section class="sketch-border p-6 md:p-10 bg-gray-50">
+            <h2 class="font-hand text-4xl mb-4 text-center">How an AI "Agent" Actually Works</h2>
+            <p class="text-center mb-10 text-gray-600">Click through the steps to see how a 2026 AI teammate handles a request.</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between relative">
+                <!-- Line connecting steps (visible on desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-10 right-10 h-1 bg-black -z-10 border-t-2 border-dashed border-black"></div>
+
+                <!-- Step 1 -->
+                <div class="step-card sketch-border bg-white p-4 w-full md:w-1/4 mb-4 md:mb-0 text-center cursor-pointer hover:-translate-y-2 transition-transform" onclick="highlightStep(1)">
+                    <div id="step1-icon" class="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center mx-auto mb-3 text-xl font-bold">1</div>
+                    <h4 class="font-bold mb-2">The Goal</h4>
+                    <p class="text-sm text-gray-600">You ask: "Find me a recipe with the ingredients in my fridge and order what's missing."</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card sketch-border bg-white p-4 w-full md:w-1/4 mb-4 md:mb-0 text-center cursor-pointer hover:-translate-y-2 transition-transform" onclick="highlightStep(2)">
+                    <div id="step2-icon" class="w-12 h-12 rounded-full border-2 border-black flex items-center justify-center mx-auto mb-3 text-xl font-bold bg-white text-black transition-colors duration-300">2</div>
+                    <h4 class="font-bold mb-2">The Brain</h4>
+                    <p class="text-sm text-gray-600">The AI looks at a photo of your fridge, identifies the food, and finds a matching recipe online.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card sketch-border bg-white p-4 w-full md:w-1/4 text-center cursor-pointer hover:-translate-y-2 transition-transform" onclick="highlightStep(3)">
+                    <div id="step3-icon" class="w-12 h-12 rounded-full border-2 border-black flex items-center justify-center mx-auto mb-3 text-xl font-bold bg-white text-black transition-colors duration-300">3</div>
+                    <h4 class="font-bold mb-2">The Action</h4>
+                    <p class="text-sm text-gray-600">The AI logs into your grocery delivery app, adds the missing spices to your cart, and checks out.</p>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <button onclick="nextStep()" class="sketch-btn px-6 py-2 font-bold bg-black text-white hover:bg-gray-800 hover:text-white">Next Step ➜</button>
+            </div>
+        </section>
+
+        <!-- ACCORDION: Frequently Asked Questions -->
+        <section class="max-w-3xl mx-auto pb-12">
+            <h2 class="font-hand text-4xl mb-8 text-center">Questions You Might Have</h2>
+            
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="sketch-border bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center bg-white hover:bg-gray-50 transition-colors" onclick="toggleAccordion(this)">
+                        Is AI going to take my job?
+                        <i class="ph ph-caret-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="py-4 text-gray-700">
+                            The trend in 2026 points toward "augmentation," not replacement. AI is taking over the mundane, repetitive tasks (like data entry or summarizing long emails). This shifts human work toward creativity, strategy, and empathy. As experts say: AI won't take your job, but someone who knows how to use AI might!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="sketch-border bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center bg-white hover:bg-gray-50 transition-colors" onclick="toggleAccordion(this)">
+                        Where did all the chatbots go?
+                        <i class="ph ph-caret-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="py-4 text-gray-700">
+                            They haven't disappeared; they've become invisible! Instead of going to a separate website to chat with an AI, the AI is now quietly built into the tools you already use. It's inside your email drafting responses, inside your calendar scheduling meetings, and inside your camera recognizing objects.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="sketch-border bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left font-bold text-lg flex justify-between items-center bg-white hover:bg-gray-50 transition-colors" onclick="toggleAccordion(this)">
+                        Is it safe to have AI on my personal devices?
+                        <i class="ph ph-caret-down transition-transform duration-300"></i>
+                    </button>
+                    <div class="accordion-content px-6 bg-white">
+                        <p class="py-4 text-gray-700">
+                            Actually, 2026 is seeing a massive push for <strong>On-Device AI</strong> specifically for safety. By processing information directly on your phone instead of sending it to a massive cloud server, your personal photos, messages, and health data remain strictly private and under your control.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 border-t-2 border-black border-dashed mt-8">
+        <p class="font-hand text-2xl">Created for everyday learning. ✍️</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Tab Logic
+        function openTab(evt, tabId) {
+            let i, tabcontent, tablinks;
+            
+            // Hide all tab content
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            tablinks = document.getElementsByClassName("sketch-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                // only remove from tab buttons, not the step button
+                if(tablinks[i].hasAttribute('onclick') && tablinks[i].getAttribute('onclick').includes('openTab')) {
+                    tablinks[i].classList.remove("active");
+                }
+            }
+            
+            // Show current tab, add active class to button
+            document.getElementById(tabId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Accordion Logic
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Close all other accordions
+            const allContents = document.querySelectorAll('.accordion-content');
+            const allIcons = document.querySelectorAll('.ph-caret-up');
+            
+            allContents.forEach(c => {
+                if(c !== content && c.style.maxHeight) {
+                    c.style.maxHeight = null;
+                }
+            });
+            allIcons.forEach(i => {
+                if(i !== icon) {
+                    i.classList.replace('ph-caret-up', 'ph-caret-down');
+                }
+            });
+
+            // Toggle current
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.classList.replace('ph-caret-up', 'ph-caret-down');
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.classList.replace('ph-caret-down', 'ph-caret-up');
+            }
+        }
+
+        // Step Diagram Logic
+        let currentStep = 1;
+        function highlightStep(step) {
+            currentStep = step;
+            updateSteps();
+        }
+
+        function nextStep() {
+            currentStep = currentStep >= 3 ? 1 : currentStep + 1;
+            updateSteps();
+        }
+
+        function updateSteps() {
+            for(let i=1; i<=3; i++) {
+                const icon = document.getElementById(`step${i}-icon`);
+                if(i <= currentStep) {
+                    icon.classList.add('bg-black', 'text-white');
+                    icon.classList.remove('bg-white', 'text-black');
+                } else {
+                    icon.classList.remove('bg-black', 'text-white');
+                    icon.classList.add('bg-white', 'text-black');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
